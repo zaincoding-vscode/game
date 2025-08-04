@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins";
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right bottom,rgb(0, 31, 191),rgb(192, 0, 189));
+        }
+        .wrapper{
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5em;
+            border: 3px solid rgb(281, 281, 282);
+            border-radius: 2em;
+            padding: 5em 3em;
+        }
+        h1{
+            font-size: 3em;
+        }
+        h3{
+            color: rgb(109, 153, 255);
+            font-size: 2em;
+        }
+        #choices{
+            display: flex;
+            gap: 1em;
+        }
+        #choices button{
+            padding: 0.5em 1.2em;
+            border-radius: 0.5em;
+            font-size: 3em;
+            border: 3px solid transparent;
+            transition: 0.5s ease-in-out;
+            cursor: pointer;
+        }
+        #choices button:hover{
+            background-color: white;
+            border: 3px solid rgb(109, 153, 255);
+            transform: scale(1.05);
+        } 
+        #player-choices,#computer-choices{
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+        #resultDisplay{
+            font-size: 3.5em;
+            border: 3px solid rgb(109, 153, 255);
+            border-radius: 0.5em;
+            padding: 10px 30px;
+        }
+       @media screen and (max-width: 640px){
+             .wrapper{
+                 gap: 2em;
+                 padding: 4em 0.3em;
+             }
+              #choices button{
+                font-size: 2em;
+              }
+              #resultDisplay{
+                font-size: 2em;
+              }
+              h1{
+                font-size: 2em;
+              }
+        }
+    </style>
+</head>
+<body>
+   <div class="wrapper">
+    <h1>Rock-Paper-Scissors</h1>
+
+    <h3>Choose!</h3>
+    <div id="choices">
+        <button onclick="Game('Rock')">👊</button>
+         <button onclick="Game('Paper')">📃</button>
+          <button onclick="Game('Scissors')">✂️</button>
+    </div>
+    <div id="player-choices">PLAYER: </div>
+    <div id="computer-choices">COMPUTER: </div>
+    <div id="resultDisplay">RESULT </div>
+   </div>
+</body>
+<script>
+    const playerDisplay = document.getElementById("player-choices");
+     const computerDisplay = document.getElementById("computer-choices");
+      const resultDisplay = document.getElementById("resultDisplay");
+
+      const choices = ["Rock","Paper","Scissors"];
+
+      function Game(playerChoice){
+
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+      const getResult = (playerChoice, computerChoice) =>
+      playerChoice === computerChoice ? "IT'S A TIE 😕" :
+      (playerChoice === "Rock" && computerChoice === "Scissors") ||
+      (playerChoice === "Paper" && computerChoice === "Rock") ||
+      (playerChoice === "Scissors" && computerChoice === "Paper")
+      ? "YOU WIN! 😁"
+      : "YOU LOSE! 😭";
+
+      const result = getResult(playerChoice,computerChoice)
+      resultDisplay.textContent = result;
+      playerDisplay.textContent = `PLAYER: ${playerChoice}`
+      computerDisplay.textContent = `COMPUTER: ${computerChoice}`;
+
+      resultDisplay.style.backgroundColor =
+      result === "IT'S A TIE 😕"
+      ? "blue"
+       : result ==="YOU LOSE! 😭"
+       ? "red"
+       :"green";
+       resultDisplay.style.border = "2px solid transparent"
+       resultDisplay.style.color = "white";
+      }
+</script>
+</html>
